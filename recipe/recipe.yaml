@@ -1,5 +1,5 @@
 context:
-  version: "0.16.0"
+  version: "0.17.0"
 
 package:
   name: xtralab
@@ -7,7 +7,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/x/xtralab/xtralab-${{ version }}.tar.gz
-  sha256: 5a68e0c3a06757881cd1e7488cdce4bbc455e32cd2c9623ed93799d8c313205a
+  sha256: ea489b5aa6cf6545d2c5b44bd95b6aa79a09d344f7616200b4ff6a2965f09a5c
 
 build:
   noarch: python
