@@ -1,68 +1,118 @@
+schema_version: 1
+
 context:
   version: "0.18.0"
 
-package:
+recipe:
   name: xtralab
   version: ${{ version }}
 
-source:
-  url: https://pypi.org/packages/source/x/xtralab/xtralab-${{ version }}.tar.gz
-  sha256: 83584642a709391f3feab3584cf97c16816e2ef4b167127dabcaa79d19114d1b
-
 build:
-  noarch: python
   number: 0
-  script: python -m pip install . -vv --no-build-isolation
-  python:
-    entry_points:
-      - xtralab = xtralab.cli:main
+  noarch: python
 
-requirements:
-  host:
-    - python ${{ python_min }}.*
-    - pip
-    - hatchling >=1.5.0
-    - hatch-jupyter-builder >=0.5
-    - jupyter-builder >=1.0.2,<2.0.0a0
-    - hatch-nodejs-version >=0.3.2
-    - jupyterlab >=4.6.2,<5
-  run:
-    - python >=${{ python_min }}
-    - ajlab >=0.1.11
-    - jupyter-server-mcp >=0.4.1
-    - jupyterlab >=4.6.2,<5
-    - jupyterlab-commands-toolkit >=0.3.0
-    - jupyterlab-cursor-dark >=1.0.2
-    - jupyterlab-cursor-light >=1.0.2
-    - jupyterlab-day >=0.2.0
-    - jupyterlab-git >=0.54.0
-    - jupyterlab-git-core >=0.54.0
-    - jupyterlab-lsp >=5.3.0
-    - jupyterlab-night >=0.5.2
-    - jupyterlab-pierre-dark >=0.1.1
-    - jupyterlab-pierre-light >=0.1.1
-    - jupyterlab-quickopen >=2.3.0
-    - jupyterlab-search-replace >=1.1.3
-    - jupyterlab_vim >=4.1.4
-    - platformdirs >=2.5
-    - psutil >=5.9
-    - ty >=0.0.65
+outputs:
+  - package:
+      name: xtralab
+    source:
+      url: https://pypi.org/packages/source/x/xtralab/xtralab-${{ version }}.tar.gz
+      sha256: 83584642a709391f3feab3584cf97c16816e2ef4b167127dabcaa79d19114d1b
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+      python:
+        entry_points:
+          - xtralab = xtralab.cli:main
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - hatchling >=1.5.0
+        - hatch-jupyter-builder >=0.5
+        - jupyter-builder >=1.0.2,<2.0.0a0
+        - jupyterlab >=4.7.0,<5
+      run:
+        - python >=${{ python_min }}
+        - ajlab >=0.1.11
+        - jupyter-server-mcp >=0.4.1
+        - jupyterlab >=4.7.0,<5
+        - jupyterlab-commands-toolkit >=0.3.0
+        - jupyterlab-cursor-dark >=1.0.2
+        - jupyterlab-cursor-light >=1.0.2
+        - jupyterlab-day >=0.2.0
+        - jupyterlab-git >=0.55.0
+        - jupyterlab-git-core >=0.55.0
+        - jupyterlab-lsp >=5.3.0
+        - jupyterlab-night >=0.5.2
+        - jupyterlab-pierre-dark >=0.1.1
+        - jupyterlab-pierre-light >=0.1.1
+        - jupyterlab-quickopen >=2.3.0
+        - jupyterlab-search-replace >=1.1.3
+        - jupyterlab_vim >=4.1.4
+        - platformdirs >=2.5
+        - psutil >=5.9
+        - ty >=1.0.0
+    tests:
+      # pip check is not run: the `ty` runtime dependency is the conda-forge Rust
+      # binary package, which installs no Python dist-info metadata.
+      - python:
+          imports:
+            - xtralab
+          pip_check: false
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+      - package_contents:
+          files:
+            - share/jupyter/labextensions/xtralab/package.json
+      - script:
+          - xtralab --version
 
-tests:
-  # pip check is not run: the `ty` runtime dependency is the conda-forge Rust
-  # binary package, which installs no Python dist-info metadata.
-  - python:
-      imports:
-        - xtralab
-      pip_check: false
-      python_version:
-        - ${{ python_min }}.*
-        - "*"
-  - package_contents:
-      files:
-        - share/jupyter/labextensions/xtralab/package.json
-  - script:
-      - xtralab --version
+  - package:
+      name: xtralite
+    source:
+      url: https://pypi.org/packages/source/x/xtralite/xtralite-${{ version }}.tar.gz
+      sha256: cd82cabf099d207c69552eb9590b153b87527c55724705043027aade260561c0
+    build:
+      noarch: python
+      script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+    requirements:
+      host:
+        - python ${{ python_min }}.*
+        - pip
+        - hatchling >=1.5.0
+        - hatch-jupyter-builder >=0.5
+        - jupyter-builder >=1.0.2,<2.0.0a0
+      run:
+        - python >=${{ python_min }}
+        - ${{ pin_subpackage("xtralab", exact=True) }}
+        - jupyter-ai-lite >=0.22.0
+        - jupyter-ai-pi-lite >=0.2.5
+        - jupyter-ai-pi-lite-terminal >=0.2.5
+        - jupyterlite-core >=0.9.0
+        - jupyterlite-terminal >=1.9.0
+    tests:
+      # pip check is not run: xtralab depends on `ty`, which installs no Python
+      # dist-info metadata.
+      - python:
+          imports:
+            - xtralite
+            - xtralite.addon
+          pip_check: false
+          python_version:
+            - ${{ python_min }}.*
+            - "*"
+      - package_contents:
+          files:
+            - share/jupyter/labextensions/xtralite/package.json
+    about:
+      summary: xtralab for JupyterLite, with coding agents in the browser
+      description: |
+        xtralite installs the xtralab extensions and defaults for JupyterLite,
+        with the pi coding agent for the JupyterLite terminal and the chat of
+        Jupyter AI Lite. `jupyter lite build` applies the xtralab defaults and
+        disables the extensions that need a server.
+      documentation: https://jtpio.github.io/xtralab/jupyterlite/
 
 about:
   homepage: https://github.com/jtpio/xtralab
@@ -79,6 +129,7 @@ about:
   repository: https://github.com/jtpio/xtralab
 
 extra:
+  feedstock-name: xtralab
   recipe-maintainers:
     - SylvainCorlay
     - jtpio
