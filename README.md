@@ -3,6 +3,10 @@ About xtralab-feedstock
 
 Feedstock license: [BSD-3-Clause](https://github.com/conda-forge/xtralab-feedstock/blob/main/LICENSE.txt)
 
+
+About xtralab
+-------------
+
 Home: https://github.com/jtpio/xtralab
 
 Package license: BSD-3-Clause
@@ -18,6 +22,24 @@ with terminal coding agents: an agent launcher, side-by-side git diffs for
 text files and notebooks, prompts about selected code, and a Model Context
 Protocol server that lets agents drive the app. It builds on ajlab, the
 agent-ready JupyterLab base.
+
+About xtralite
+--------------
+
+Home: https://github.com/jtpio/xtralab
+
+Package license: BSD-3-Clause
+
+Summary: xtralab for JupyterLite, with coding agents in the browser
+
+Development: https://github.com/jtpio/xtralab
+
+Documentation: https://jtpio.github.io/xtralab/jupyterlite/
+
+xtralite installs the xtralab extensions and defaults for JupyterLite,
+with the pi coding agent for the JupyterLite terminal and the chat of
+Jupyter AI Lite. `jupyter lite build` applies the xtralab defaults and
+disables the extensions that need a server.
 
 Current build status
 ====================
@@ -39,6 +61,7 @@ Current release info
 | Name | Downloads | Version | Platforms |
 | --- | --- | --- | --- |
 | [![Conda Recipe](https://img.shields.io/badge/recipe-xtralab-green.svg)](https://anaconda.org/conda-forge/xtralab) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/xtralab.svg)](https://anaconda.org/conda-forge/xtralab) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/xtralab.svg)](https://anaconda.org/conda-forge/xtralab) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/xtralab.svg)](https://anaconda.org/conda-forge/xtralab) |
+| [![Conda Recipe](https://img.shields.io/badge/recipe-xtralite-green.svg)](https://anaconda.org/conda-forge/xtralite) | [![Conda Downloads](https://img.shields.io/conda/dn/conda-forge/xtralite.svg)](https://anaconda.org/conda-forge/xtralite) | [![Conda Version](https://img.shields.io/conda/vn/conda-forge/xtralite.svg)](https://anaconda.org/conda-forge/xtralite) | [![Conda Platforms](https://img.shields.io/conda/pn/conda-forge/xtralite.svg)](https://anaconda.org/conda-forge/xtralite) |
 
 Installing xtralab
 ==================
@@ -57,7 +80,7 @@ How to use
 <summary>With conda</summary>
 
 ```
-conda install xtralab
+conda install xtralab xtralite
 ```
 
 </details>
@@ -66,7 +89,7 @@ conda install xtralab
 <summary>With mamba</summary>
 
 ```
-mamba install xtralab
+mamba install xtralab xtralite
 ```
 
 </details>
@@ -76,9 +99,9 @@ mamba install xtralab
 
 ```
 # for adding to your local project
-pixi add xtralab
+pixi add xtralab xtralite
 # for installing globally
-pixi global install xtralab
+pixi global install xtralab xtralite
 ```
 
 </details>
